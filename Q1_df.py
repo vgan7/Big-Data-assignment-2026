@@ -8,7 +8,7 @@ from time import perf_counter
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, lit, round as round_, when
 
-# Keep the Python executable the same on the driver and on Spark workers.
+
 os.environ["PYSPARK_PYTHON"] = sys.executable
 os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
@@ -65,7 +65,7 @@ def main() -> None:
     )
 
     builder = SparkSession.builder.appName("q1_df_no_udf")
-    # Local files imply local mode; remote URIs let spark-submit decide the cluster settings.
+ 
     if args.master:
         builder = builder.master(args.master)
         if args.master.startswith("local"):
@@ -89,7 +89,7 @@ def main() -> None:
     else:
         print(f"Crime 2010-2019 path: {crime_path_2010}")
         print(f"Crime 2020-2025 path: {crime_path_2020}")
-        # unionByName combines both decades into a single DataFrame for the full dataset.
+       
         crime_df = spark.read.parquet(crime_path_2010).unionByName(
             spark.read.parquet(crime_path_2020), allowMissingColumns=True
         )

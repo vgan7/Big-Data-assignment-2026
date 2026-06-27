@@ -66,7 +66,7 @@ def main() -> None:
     )
 
     builder = SparkSession.builder.appName("Q2 DataFrame execution")
-    .
+    
     if args.master:
         builder = builder.master(args.master)
         if args.master.startswith("local"):
@@ -90,7 +90,7 @@ def main() -> None:
     else:
         print(f"Crime 2010-2019 path: {crime_path_2010}")
         print(f"Crime 2020-2025 path: {crime_path_2020}")
-        # unionByName combines both decades into a single DataFrame for the full dataset.
+        
         crime_df = spark.read.parquet(crime_path_2010).unionByName(
             spark.read.parquet(crime_path_2020), allowMissingColumns=True
         )

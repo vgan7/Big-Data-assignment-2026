@@ -29,7 +29,7 @@ DEFAULT_INCOME = (
 )
 
 
-# All join strategies to benchmark; None means let Catalyst decide on its own.
+
 JOIN_STRATEGIES = [
     None,
     "MERGE",

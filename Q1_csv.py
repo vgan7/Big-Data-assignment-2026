@@ -8,7 +8,7 @@ from time import perf_counter
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, lit, round as round_, when
 
-# Keep the Python executable the same on the driver and on Spark workers.
+
 os.environ["PYSPARK_PYTHON"] = sys.executable
 os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 

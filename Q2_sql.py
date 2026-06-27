@@ -63,7 +63,7 @@ def main() -> None:
     )
 
     builder = SparkSession.builder.appName("Q2 SQL execution")
-    # Local files imply local mode; remote URIs let spark-submit decide the cluster settings.
+    
     if args.master:
         builder = builder.master(args.master)
         if args.master.startswith("local"):

@@ -8,7 +8,7 @@ from time import perf_counter
 
 from pyspark.sql import SparkSession
 
-# Keep the Python executable the same on the driver and on Spark workers.
+
 os.environ["PYSPARK_PYTHON"] = sys.executable
 os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
@@ -112,7 +112,7 @@ def main() -> None:
         .flatMap(lambda doc: doc.get("features", []))
     )
 
-    # Each census block emits (zip_code, (population, housing)); reduceByKey sums both.
+    # Each census block emits (zip_code, (population, housing)), reduceByKey sums both.
     population_rdd = (
         geo_rdd.map(lambda feature: feature.get("properties", {}))
         .filter(lambda props: props.get("ZCTA20") is not None)
@@ -129,7 +129,7 @@ def main() -> None:
     )
 
     # Read income from Parquet via a DataFrame first, then convert to a keyed RDD.
-    # Some rows have non-numeric income strings (e.g. "No 2021 estimate (...)"); skip them.
+    
     income_rdd = (
         spark.read.parquet(args.income)
         .rdd

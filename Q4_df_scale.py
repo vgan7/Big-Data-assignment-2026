@@ -23,7 +23,7 @@ from pyspark.sql.functions import (
 )
 from pyspark.sql.window import Window
 
-# Keep the Python executable the same on the driver and on Spark workers.
+
 os.environ["PYSPARK_PYTHON"] = sys.executable
 os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
