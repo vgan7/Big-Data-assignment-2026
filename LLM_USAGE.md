@@ -1,13 +1,13 @@
-LLM Usage 
+LLM Usage Declaration
 Δηλώνεται η χρήση εργαλείων LLM στο πλαίσιο της εξαμηνιαίας εργασίας,
 σύμφωνα με τις οδηγίες του μαθήματος.
 ---
-Εργαλεία που χρησιμοποιήθηκαν:
-Claude  — για βοήθεια σε τμήματα κώδικα
+Εργαλεία που χρησιμοποιήθηκαν
+Claude (Anthropic) — για βοήθεια σε τμήματα κώδικα
 ---
 Πίνακας Χρήσης
 Ενότητα	Εργαλείο	Έκταση Χρήσης	Τι έγινε χωρίς LLM
-`convert_to_parquet.py`	Claude	Βοήθεια στη δομή της `for` loop (iteration ανά dataset, timing, row count)	 λογική μετατροπής
+`convert_to_parquet.py`	Claude	Βοήθεια στη δομή της `for` loop (iteration ανά dataset, timing, row count)	Ορισμός του `DATASETS` dictionary με τα paths και delimiters, λογική μετατροπής
 `Q1_df.py`	Claude	Βοήθεια στη γενική δομή του script (argparse, build_path, SparkSession builder)	Λογική query (filter STREET, περίοδοι ημέρας, groupBy, percentage)
 `Q1_csv.py`	Claude	Ίδια δομή με `Q1_df.py`	Προσαρμογή για ανάγνωση από CSV αντί Parquet
 `Q1_df_udf.py`	Claude	Βοήθεια στη γενική δομή	Συνάρτηση `classify_period` και λογική UDF
@@ -18,4 +18,5 @@ Claude  — για βοήθεια σε τμήματα κώδικα
 `Q3_rdd.py`	Claude	Βοήθεια στη δομή των nested tuples μετά το RDD join (`item[1][0][0]` κλπ)	Λογική query, join, per_capita υπολογισμός, sort
 `Q4_df.py`	Claude	Βοήθεια στην υλοποίηση του Haversine formula ως Spark column expressions και στη δομή της `run_strategy`	Λογική query (cross join με `lit(1)`, nearest station με `row_number().over(window)`, groupBy division)
 `Q4_df_scale.py`	Claude	Βοήθεια στην υλοποίηση του Haversine formula ως Spark column expressions	Λογική query, μέτρηση συνολικού χρόνου, απόφαση να μην γίνει cache για το scalability experiment
-Αναφορά	—	Δεν χρησιμοποιήθηκε LLM	
+Αναφορά	—	Δεν χρησιμοποιήθηκε LLM	Γράφτηκε εξ ολοκλήρου
+
