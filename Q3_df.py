@@ -83,7 +83,7 @@ def run_strategy(population_df, income_df, hint):
     # Apply the hint to the smaller income side when a strategy is requested.
     income = income_df.hint(hint) if hint else income_df
 
-    # Table aliases make the zip_code column unambiguous after the join.
+    
     joined_df = population_df.alias("pop").join(
         income.alias("inc"),
         col("pop.zip_code") == col("inc.zip_code"),
@@ -124,7 +124,7 @@ def main() -> None:
     args = parse_args()
 
     builder = SparkSession.builder.appName("Q3 DataFrame execution")
-    # Local files imply local mode; remote URIs let spark-submit decide the cluster settings.
+    
     if args.master:
         builder = builder.master(args.master)
         if args.master.startswith("local"):
@@ -144,8 +144,8 @@ def main() -> None:
     print(f"GeoJSON path: {args.geojson}")
     print(f"Income path: {args.income}")
 
-    # ── Part 1: cold run for RDD comparison ─────────────────────────────────
-    # No cache, single collect, NO HINT — mirrors what Q3_rdd.py measures.
+    # Part1  run for RDD comparison ─────────────────────────────────
+    # No cache, single collect, Nο hint.
     global_start = perf_counter()
 
     pop_cold = (
@@ -196,7 +196,7 @@ def main() -> None:
 
     print(f"Total elapsed: {perf_counter() - global_start:.4f}s")
 
-    # ── Part 2: strategy benchmark with cache ────────────────────────────────
+    #Part2
     geo_df = (
         spark.read.option("multiline", "true")
         .json(args.geojson)
@@ -219,8 +219,8 @@ def main() -> None:
         .cache()
     )
 
-    # Income values are stored as "$52,806" — strip the dollar sign and thousands
-    # comma before casting, otherwise every row silently becomes NULL.
+    # Income values are stored as "$52,806".
+    
     income_df = (
         spark.read.parquet(args.income)
         .select(
@@ -233,7 +233,7 @@ def main() -> None:
         .cache()
     )
 
-    # Materialise both caches before the strategy loop so loading time is not counted.
+    
     pop_count = population_df.count()
     inc_count = income_df.count()
     print(f"\nPopulation zip codes: {pop_count}")
@@ -245,7 +245,7 @@ def main() -> None:
     for hint in JOIN_STRATEGIES:
         final_result, final_df = run_strategy(population_df, income_df, hint)
 
-    # Print the result table once — the values are the same across all strategies.
+    
     print(f"\n{'='*60}")
     print("Result (sorted by zip code):")
     print(f"{'='*60}")

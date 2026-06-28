@@ -56,7 +56,7 @@ def main() -> None:
     crime_path_2020 = args.crime_2020 or DEFAULT_CRIME_2020
 
     builder = SparkSession.builder.appName("q1_csv")
-    # Local files imply local mode; remote URIs let spark-submit decide the cluster settings.
+    
     if args.master:
         builder = builder.master(args.master)
         if args.master.startswith("local"):

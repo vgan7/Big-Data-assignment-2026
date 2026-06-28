@@ -88,7 +88,7 @@ def run_strategy(spark, crime_df, police_df, hint, app_id):
     print(f"Strategy: {label}")
     print(f"{'='*60}")
 
-    # Apply the hint to the smaller police stations side when a strategy is requested.
+    
     stations = police_df.hint(hint) if hint else police_df
 
     
@@ -185,7 +185,7 @@ def main() -> None:
         .cache()
     )
 
-    # Known schema: X = longitude, Y = latitude, DIVISION = division name.
+    #  X = longitude, Y = latitude, DIVISION = division name.
     police_df = (
         load_dataset(spark, police_path)
         .select(
@@ -198,7 +198,7 @@ def main() -> None:
         .cache()
     )
 
-    # Materialise both caches before the strategy loop so loading time is not included.
+    
     crime_count = crime_df.count()
     station_count = police_df.count()
     print(f"\nCrime records: {crime_count:,}")
