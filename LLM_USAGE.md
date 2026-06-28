@@ -16,7 +16,7 @@
 |-|-|-|-|
 |`convert\_to\_parquet.py`|Claude|Μικρή βοήθεια στη γενική δομή του script|Λογική μετατροπής και οι υπόλοιπες συναρτήσεις|
 |`Q1\_df.py`|Claude| Μικρή βοήθεια στη γενική δομή του script |Λογική query (filter STREET, περίοδοι ημέρας, groupBy, percentage) και οι υπόλοιπες συναρτήσεις|
-|`Q1\_csv.py`|Claude|Ίδια δομή με `Q1\_df.py`|Προσαρμογή για ανάγνωση από CSV αντί Parquet|
+|`Q1\_csv.py`|Claude|Ίδια δομή με `Q1\_df.py`|Προσαρμογή για ανάγνωση από CSV αντί Parquet και οι υπόλοιπες συναρτήσεις|
 |`Q1\_df\_udf.py`|Claude|Ίδια δομή με `Q1\_df.py`|Συνάρτηση `classify\_period` και οι υπόλοιπες συναρτήσεις|
 |`Q1\_rdd.py`|Claude|Βοήθεια στις συναρτήσεις  `build\_records`, `skip\_header\_partition` και στη δομή της αλυσίδας RDD (union, map, filter, cache)|Λογική query(`reduceByKey`, `sortBy` κλπ), συνάρτηση `classify\_period`, και η υπόλοιπη δομή|
 |`Q2\_df.py`|Claude|Χρήση της Window function |Λογική query (groupBy year/month, count, top 3 ανά χρόνο)και οι υπόλοιπες συναρτήσεις|
