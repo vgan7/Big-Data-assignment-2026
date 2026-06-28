@@ -257,7 +257,7 @@ def main() -> None:
 
     if output_path:
         if "://" in output_path:
-            # coalesce(1) keeps the output as a single file, easier to inspect after a lab run.
+            
             final_df.coalesce(1).write.mode("overwrite").option("header", "true").csv(output_path)
         else:
             final_df.write.mode("overwrite").option("header", "true").csv(output_path)
