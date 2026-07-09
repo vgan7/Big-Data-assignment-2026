@@ -17,7 +17,7 @@
 Όλες οι παρακάτω εντολές εκτελούνται μέσα από τον φάκελο `code/assignment/`.
 ```bash
 git clone https://github.com/vgan7/Big-Data-assignment-2026.git
-cd ~/bigdata-dsml/code/assignment
+cd Big-Data-assignment-2026
 source ~/bigdata-env.sh
 ```
 
