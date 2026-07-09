@@ -14,8 +14,9 @@
 ---
 
 ## Προαπαιτούμενα
-
+Όλες οι παρακάτω εντολές εκτελούνται μέσα από τον φάκελο `code/assignment/`.
 ```bash
+cd ~/bigdata-dsml/code/assignment
 source ~/bigdata-env.sh
 ```
 
